@@ -1,0 +1,123 @@
+<!-- TrendPort - Static Product Showcase Website with Affiliate Placeholders -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TrendPort — Fashion & Tech Picks</title>
+  <meta name="description" content="TrendPort: curated fashion and tech picks. Product showcase site ready for Amazon Affiliate links.">
+  <style>
+    :root{
+      --bg:#ffffff; --card:#f7f7fb; --text:#111827; --muted:#6b7280; --accent:#2563eb; --glass: rgba(255,255,255,0.6);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0b1020; --card:#0f1724; --text:#e6eef8; --muted:#9aa4b2; --accent:#60a5fa; --glass: rgba(0,0,0,0.4); }
+    }
+    body{font-family:Inter, system-ui, sans-serif; margin:0; background:var(--bg); color:var(--text); line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;background:linear-gradient(180deg,var(--glass),transparent);backdrop-filter:blur(6px);z-index:10}
+    nav a{margin-left:16px;text-decoration:none;color:var(--muted)}
+    nav a.active{color:var(--text);font-weight:700}
+    .btn{padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .card{background:var(--card);padding:16px;border-radius:12px;margin-top:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px}
+    footer{margin-top:40px;padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+      <h2 style="margin:0;color:var(--accent)">TrendPort</h2>
+      <nav>
+        <a href="#home" class="active" onclick="navigate('home')" id="nav-home">Home</a>
+        <a href="#fashion" onclick="navigate('fashion')" id="nav-fashion">Fashion</a>
+        <a href="#tech" onclick="navigate('tech')" id="nav-tech">Tech</a>
+        <a href="#about" onclick="navigate('about')" id="nav-about">About</a>
+        <a href="#contact" onclick="navigate('contact')" id="nav-contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section id="home" data-page>
+      <h1>Welcome to TrendPort</h1>
+      <p>Discover the latest in fashion and tech trends. Explore our featured product picks below — all with Amazon Affiliate-ready links.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Minimal Leather Sneakers</h3>
+          <p>Comfort-first sneakers that pair with any outfit.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+        <div class="card">
+          <h3>Wireless Headphones</h3>
+          <p>Noise-cancelling with long battery life.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+        <div class="card">
+          <h3>Smartwatch Classic</h3>
+          <p>Health tracking in a timeless design.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fashion" data-page style="display:none">
+      <h2>Fashion</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Layered Bomber Jacket</h3>
+          <p>Lightweight and water-resistant casual jacket.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+        <div class="card">
+          <h3>Classic Runner Sneakers</h3>
+          <p>Everyday comfort sneakers with breathable fabric.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" data-page style="display:none">
+      <h2>Tech</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Mechanical Keyboard</h3>
+          <p>Hot-swappable switches with RGB lighting.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+        <div class="card">
+          <h3>Portable Bluetooth Speaker</h3>
+          <p>Compact and water-resistant for outdoor fun.</p>
+          <a href="https://www.amazon.com/dp/ASIN/?tag=rahulthapa0984-20" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" data-page style="display:none">
+      <h2>About TrendPort</h2>
+      <p>TrendPort is created by <strong>Rahul Thapa</strong> to showcase curated fashion and tech products that combine style, function, and value. This site is part of the Amazon Associates program, allowing us to earn commissions from qualifying purchases.</p>
+    </section>
+
+    <section id="contact" data-page style="display:none">
+      <h2>Contact</h2>
+      <p>Get in touch with Rahul Thapa for inquiries, collaborations, or feedback.</p>
+      <p>Email: <a href="mailto:rahulthapa0984@gmail.com">rahulthapa0984@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> TrendPort — Built by Rahul Thapa
+  </footer>
+
+  <script>
+    function navigate(page){
+      document.querySelectorAll('[data-page]').forEach(s=>s.style.display='none');
+      document.getElementById(page).style.display='block';
+      document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+      const el=document.getElementById('nav-'+page); if(el) el.classList.add('active');
+    }
+    document.getElementById('year').innerText=new Date().getFullYear();
+  </script>
+</body>
+</html>
